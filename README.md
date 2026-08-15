@@ -14,6 +14,8 @@ The system evaluates the conversation from both a sales and quality-control pers
 
 Gmail → Whisper → GPT-4o-mini → Google Sheets
 
+![Make workflow](examples/make_workflow.png)
+
 ### Main stages
 
 1. **Gmail**
@@ -75,6 +77,16 @@ Example:
   ]
 }
 ```
+### Data Mapping
+
+The structured AI output is mapped to individual Google Sheets columns, allowing the results of multiple calls to be stored and reviewed in a consistent format.
+
+![Google Sheets field mapping - part 1](examples/google_sheets_mapping_01.png)
+![Google Sheets field mapping - part 2](examples/google_sheets_mapping_02.png)
+
+The structured analysis is then stored in Google Sheets for further review.
+
+![Google Sheets output](examples/google_sheets_results.png)
 
 ## Prompt Engineering
 
@@ -108,10 +120,28 @@ The prompt was also optimized to reduce unnecessary token usage while preserving
 - Google Sheets
 - JSON
 - Prompt Engineering
+
+## Make Blueprint
+
+An anonymized Make Blueprint is included in the `blueprint/` directory.
+
+The Blueprint contains the workflow structure and module configuration used during development. Connection-specific data and other environment-dependent information were removed before publication.
+
+The Blueprint can be imported into Make and configured with your own connections.
+
+### Importing the Blueprint
+
+1. Open Make and create a new scenario.
+2. Import `sales_call_quality_analyzer.blueprint.json`.
+3. Configure your own Gmail, OpenAI, and Google Sheets connections.
+4. Review the module settings and field mappings.
+5. Test the scenario with a sample audio recording.  
   
 ## Data Privacy
 
 Audio recordings used during development and testing are not included in this repository.
+
+The published Make Blueprint has been anonymized before publication. Connection identifiers and environment-specific information were removed.
 
 The repository contains only demonstration materials.
 
